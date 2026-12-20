@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { X } from "lucide-react";
 
 export default function VideoPopup({ videoSrc, onClose }: {
   videoSrc: string;
@@ -13,21 +14,17 @@ export default function VideoPopup({ videoSrc, onClose }: {
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center">
-      <div className="relative w-full max-w-3xl mx-auto px-4">
+    <div className="review-backdrop" role="presentation" onMouseDown={onClose}>
+      <div className="relative w-full max-w-3xl" onMouseDown={(event) => event.stopPropagation()}>
         <button
+          type="button"
           onClick={onClose}
-          className="absolute -top-12  backdrop-blur-2xl right-5 bg-gray-800 p-1 rounded-full h-10 w-10 border-[1px] border-primary text-white text-2xl z-10 hover:scale-110 transition-transform"
+          aria-label="Close demo video"
+          className="icon-btn absolute -top-12 right-0"
         >
-          ✕
+          <X size={18} aria-hidden="true" />
         </button>
-
-        <video
-          controls
-          autoPlay
-          className="w-full rounded-lg border-[1px] border-primary shadow-primary shadow-md"
-          src={videoSrc}
-        />
+        <video controls autoPlay className="w-full rounded-[14px] border border-rule-strong" src={videoSrc} />
       </div>
     </div>
   );

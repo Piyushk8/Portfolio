@@ -3,84 +3,86 @@
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.25rem;
-  --text-xl: 1.5625rem;
-  --text-2xl: 1.953rem;
-  --text-3xl: 2.441rem;
-  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
-  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
-  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem);
-  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
-  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --color-error: oklch(72% 0.15 27);
-  --color-success: oklch(76% 0.13 150);
-  --color-paper: oklch(12.5% 0.008 55);
-  --color-paper-2: oklch(16% 0.009 55);
-  --color-paper-3: oklch(20.5% 0.01 55);
-  --color-paper-light: oklch(96% 0.008 290);
-  --color-paper-light-2: oklch(92% 0.012 290);
-  --color-paper-light-3: oklch(87% 0.018 290);
-  --color-ink: oklch(92% 0.012 78);
-  --color-ink-2: oklch(80% 0.012 75);
-  --color-ink-light: oklch(18% 0.02 285);
-  --color-ink-light-2: oklch(34% 0.02 285);
-  --color-muted: oklch(64% 0.012 65);
-  --color-muted-light: oklch(47% 0.02 285);
-  --color-rule: oklch(29% 0.01 55);
-  --color-rule-light: oklch(78% 0.02 285);
-  --color-accent: oklch(64% 0.23 24);
-  --color-accent-deep: oklch(48% 0.19 24);
-  --color-accent-ink: oklch(12.5% 0.008 55);
-  --color-accent-light: oklch(53% 0.22 24);
-  --color-accent-ink-light: oklch(98% 0.004 280);
-  --color-hero-ink: oklch(98% 0.004 280);
-  --color-hero-muted: oklch(88% 0.008 280);
-  --color-hero-overlay: oklch(12.5% 0.008 55);
-  --color-energy: oklch(62% 0.24 24);
-  --color-energy-soft: oklch(62% 0.2 305);
-  --color-focus: oklch(72% 0.2 24);
-  --font-display: "Orbitron", ui-sans-serif, sans-serif;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.5rem;
+  --text-display: clamp(3.5rem, 9vw, 8.5rem);
+  --text-section: clamp(2.25rem, 4.5vw, 4rem);
+  --text-title: 1.375rem;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --color-paper: #0a0a0c;
+  --color-paper-2: #101014;
+  --color-paper-3: #17171c;
+  --color-ink: #f0eeea;
+  --color-ink-2: #b4b1ab;
+  --color-muted: #8a8782;
+  --color-rule: rgba(240, 238, 234, 0.09);
+  --color-rule-strong: rgba(240, 238, 234, 0.2);
+  --color-accent: #e5322d;
+  --color-accent-ink: #0a0a0c;
+  --color-focus: #ff6b5e;
+
+  --font-display: "Bebas Neue", ui-sans-serif, sans-serif;
   --font-body: "Rajdhani", ui-sans-serif, sans-serif;
-  --font-outlier: var(--font-body);
-  --radius-card: 0;
-  --radius-pill: 0;
-  --shadow-card: none;
-  --tracking-display: -0.005em;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
+
 :root {
   color-scheme: dark;
-  --space-3xs: 2px;
   --space-2xs: 4px;
   --space-xs: 8px;
   --space-sm: 12px;
   --space-md: 16px;
   --space-lg: 24px;
-  --space-xl: 40px;
-  --space-2xl: 64px;
-  --space-3xl: 96px;
-  --space-4xl: 144px;
-  --dur-micro: 120ms;
-  --dur-short: 220ms;
-  --dur-long: 420ms;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --space-5xl: 128px;
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
   --container: 1440px;
   --gutter: 64px;
-  --gap-columns: 32px;
-  --section-gap-s: 120px;
-  --section-gap: 144px;
-  --section-gap-l: 176px;
-  --z-base: 1;
-  --z-raised: 10;
-  --z-dropdown: 100;
-  --z-sticky: 200;
-  --z-sticky-nav: 300;
-  --z-modal: 400;
-  --z-toast: 500;
-  --z-tooltip: 600;
-  --rule-hair: 1px;
-  --display-weight: 200;
-  --grain: 0.07;
+  --section-gap: 128px;
+  --hero-bg: #06070a;
+  --hero-ink: #f4f2ee;
+  --hero-muted: #b8b4ad;
+  --nav-bg: rgba(6, 7, 10, 0.86);
+  --nav-ink: #f0eeea;
+  --nav-rule: rgba(240, 238, 234, 0.12);
 }
-@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
-@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+
+/* Light theme: the hero stays a dark image scene, the page around it flips. */
+html:not(.dark) {
+  color-scheme: light;
+  --color-paper: #f5f7fa;
+  --color-paper-2: #ffffff;
+  --color-paper-3: #eceff4;
+  --color-ink: #111827;
+  --color-ink-2: #4b5565;
+  --color-muted: #626b7e;
+  --color-rule: rgba(17, 24, 39, 0.1);
+  --color-rule-strong: rgba(17, 24, 39, 0.22);
+  --color-accent: #c9271f;
+  --color-accent-ink: #ffffff;
+  --color-focus: #b91c1c;
+  --nav-bg: rgba(245, 247, 250, 0.88);
+  --nav-ink: #111827;
+  --nav-rule: rgba(17, 24, 39, 0.12);
+}
+
+@media (max-width: 60rem) {
+  :root {
+    --gutter: 24px;
+    --section-gap: 80px;
+  }
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --gutter: 16px;
+    --section-gap: 64px;
+  }
+}

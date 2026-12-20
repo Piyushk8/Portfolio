@@ -1,34 +1,57 @@
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="hero-scene" aria-labelledby="hero-title">
+    <section id="hero" className="hero" aria-labelledby="hero-title">
+      <div className="hero-art" aria-hidden="true" />
+
       <div className="hero-copy">
-        <p className="mb-7 flex items-center gap-3 text-sm text-muted-foreground">
-          <span className="inline-block size-2 bg-accent" aria-hidden="true" />
-          Independent developer · Building for the next world
+        <p className="hero-rule mb-6" lang="ja">
+          こんにちは
         </p>
-        <h1 id="hero-title" className="hero-title">
-          Piyush<br /><span>Kumar</span>
+
+        <h1 id="hero-title" className="hero-name">
+          Piyush
+          <span>Kumar</span>
         </h1>
-        <div className="mt-9 flex max-w-5xl flex-col gap-7">
-          <p className="max-w-xl text-lg leading-relaxed text-ink-2 sm:text-xl">
-            Full-stack developer turning ambitious ideas into useful, real-time products.
-          </p>
-          <div className="hero-actions">
-            <Link href="#projects" className="inline-flex min-h-12 items-center gap-3 bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition-colors hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus">
-              Explore projects <ArrowDownRight size={17} aria-hidden="true" />
-            </Link>
-            <a href="https://www.linkedin.com/in/piyush-kumar-588098297/" target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-3 border border-rule px-5 py-3 text-sm text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus">
-              Connect on LinkedIn <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          </div>
+
+        <p className="mt-6 text-lg font-medium text-[var(--hero-muted)] sm:text-xl">
+          Engineer · Builder · Cinephile
+        </p>
+
+        <p className="mt-4 max-w-[34rem] text-lg leading-relaxed text-[var(--hero-muted)]">
+          Building scalable systems, exploring ideas, and breaking limits — one commit at a time.
+        </p>
+
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link href="#projects" className="btn-primary">
+            Explore projects <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+          <a
+            href="https://github.com/Piyushk8"
+            target="_blank"
+            rel="noreferrer"
+            className="btn-ghost"
+          >
+            GitHub
+          </a>
         </div>
-        <div className="mt-16 flex items-center justify-between border-t border-rule pt-4 text-sm text-muted-foreground">
-          <span>Portfolio · 2026</span><span>Full-stack / Systems / Interface</span>
+
+        <div className="mt-16 flex items-center gap-3 text-sm text-[var(--hero-muted)]">
+          <ArrowDown size={16} aria-hidden="true" />
+          Scroll
         </div>
       </div>
+
+      <p
+        className="absolute right-8 top-1/2 hidden -translate-y-1/2 text-sm tracking-[0.4em] text-[var(--hero-muted)] lg:block"
+        style={{ writingMode: "vertical-rl" }}
+        lang="ja"
+        aria-hidden="true"
+      >
+        もっと作る
+      </p>
     </section>
   );
 }

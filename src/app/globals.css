@@ -1,114 +1,381 @@
-/* Hallmark · shape: orbital index · genre: atmospheric · theme: Darkroom (deal 1/3, seed anime-sci-fi-developer-portfolio-1520·b5cd282c·2026-12-20·r0) · redesign: full
- * hero: Settled · nav: edge-aligned · footer: statement · imagery: the existing anime city image · signature: amber transmission marker · darkroom: ink-black, condensed type, amber signal */
-/* Hallmark · pre-emit critique: P_ H_ E_ S_ R_ V_ · weakest: S, preserved project facts and links while replacing visual structure */
-@import "@fontsource/orbitron/600.css";
+@import "@fontsource/bebas-neue/400.css";
 @import "@fontsource/rajdhani/400.css";
 @import "@fontsource/rajdhani/500.css";
+@import "@fontsource/rajdhani/600.css";
 @import "tailwindcss";
-@import "tw-animate-css";
 @import "./tokens.css";
 @import "./base.css" layer(base);
 
-@custom-variant dark (&:is(.dark *));
+/* ---------- shell ---------- */
 
-:root {
-  --background: var(--color-paper);
-  --foreground: var(--color-ink);
-  --primary: var(--color-accent);
-  --primary-foreground: var(--color-accent-ink);
-  --secondary: var(--color-paper-2);
-  --secondary-foreground: var(--color-ink);
-  --muted: var(--color-paper-2);
-  --muted-foreground: var(--color-muted);
-  --accent: var(--color-paper-3);
-  --accent-foreground: var(--color-ink);
-  --border: var(--color-rule);
-  --input: var(--color-rule);
-  --ring: var(--color-focus);
-  --font-sans: var(--font-body);
-  --font-mono: var(--font-geist-mono);
+.site-nav {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 50;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-rule);
+  backdrop-filter: blur(12px);
 }
 
-* { border-color: var(--color-rule); }
-html, body { overflow-x: clip; scroll-behavior: smooth; }
-body { background: var(--color-paper); color: var(--color-ink); }
-a, button { -webkit-tap-highlight-color: transparent; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.nav-link {
+  position: relative;
+  padding-block: 6px;
+  color: var(--nav-ink);
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0.72;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.nav-link:hover { opacity: 1; }
+.nav-link[aria-current="true"] { opacity: 1; }
+.nav-link[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-accent);
+}
 
-.site-nav { background: color-mix(in oklab, var(--color-paper) 92%, transparent); border-bottom: 1px solid var(--color-rule); backdrop-filter: blur(14px); }
-.hero-scene { position: relative; isolation: isolate; min-height: min(820px, 100svh); display: grid; align-items: end; overflow: hidden; background: var(--color-paper); }
-.hero-scene::before { content: ""; position: absolute; z-index: -2; inset: 0; background-color: var(--color-paper); background-image: linear-gradient(90deg, color-mix(in oklab, var(--color-paper) 94%, transparent) 0%, color-mix(in oklab, var(--color-paper) 70%, transparent) 40%, color-mix(in oklab, var(--color-paper) 0%, transparent) 72%), url('/anime-hero-reference.webp'); background-position: center, right center; background-size: cover, auto 100%; background-repeat: no-repeat; filter: saturate(1.25) contrast(1.1); }
-.hero-scene::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .28; background: repeating-linear-gradient(119deg, transparent 0 88px, color-mix(in oklab, var(--color-energy) 24%, transparent) 89px 91px, transparent 93px 180px), linear-gradient(to right, transparent calc(100% - 1px), var(--color-rule) 1px), linear-gradient(to bottom, transparent calc(100% - 1px), var(--color-rule) 1px); background-size: auto, 112px 112px, 112px 112px; animation: panel-drift 14s linear infinite; }
-.hero-copy { max-width: 1440px; width: 100%; margin-inline: auto; padding: 156px var(--gutter) 72px; }
-.hero-title { max-width: 9ch; font-family: var(--font-display); font-size: clamp(4rem, 10.5vw, 9rem); font-weight: 600; line-height: .82; letter-spacing: 0; text-transform: uppercase; }
-.hero-title span { color: var(--color-accent); }
-.hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-.section-shell { max-width: 1440px; margin-inline: auto; padding: var(--section-gap) var(--gutter); }
-.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-lg); padding-bottom: 20px; border-bottom: 1px solid var(--color-rule); }
-.project-row { border-bottom: 1px solid var(--color-rule); transition: background-color var(--dur-short) ease-out; }
-.project-row:hover { background: var(--color-paper-2); }
-.project-row:focus-within { background: var(--color-paper-2); }
-.signal { color: var(--color-accent); }
-.site-footer { border-top: 1px solid var(--color-rule); background: var(--color-paper-2); }
-.projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.project-row { padding: var(--space-lg); margin-block: 0; border: 1px solid var(--color-rule); background: var(--color-paper-2); clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%); }
-.project-row:hover { border-color: var(--color-energy); background: linear-gradient(115deg, color-mix(in oklab, var(--color-energy) 12%, var(--color-paper-2)), var(--color-paper)); }
-.project-row img { filter: saturate(1.05) contrast(1.08); transition: filter var(--dur-short) ease-out; }
-.project-row:hover img { filter: saturate(1.2) contrast(1.1); }
-.project-preview { cursor: pointer; border: 1px solid color-mix(in oklab, var(--color-accent) 48%, var(--color-rule)); background: var(--color-paper); box-shadow: 8px 8px 0 color-mix(in oklab, var(--color-energy) 25%, transparent); }
-.project-preview { position: relative; display: block; width: 100%; min-width: 0; overflow: hidden; text-align: left; }
-.project-preview img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.project-preview-link { position: absolute; inset-inline: 0; bottom: 0; display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-sm); color: var(--color-ink); background: linear-gradient(transparent, color-mix(in oklab, var(--color-paper) 94%, transparent)); opacity: 0; transition: opacity var(--dur-short) ease-out; }
-.project-preview:hover .project-preview-link, .project-preview:focus-visible .project-preview-link { opacity: 1; }
-.project-tag { border: 1px solid var(--color-rule); padding: var(--space-2xs) var(--space-xs); color: var(--color-ink-2); font-size: .8rem; line-height: 1.1; }
-.project-details summary { cursor: pointer; width: fit-content; color: var(--color-accent); font-size: .9rem; }
-.project-action { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: var(--space-xs); border: 1px solid var(--color-rule); padding: var(--space-xs); color: var(--color-ink-2); font-size: .9rem; transition: color var(--dur-short) ease-out, border-color var(--dur-short) ease-out, background-color var(--dur-short) ease-out; }
-.project-action:hover, .project-action:focus-visible { border-color: var(--color-accent); color: var(--color-accent); }
-.project-action-primary { border-color: var(--color-accent); color: var(--color-accent); }
-.project-review-backdrop { position: fixed; z-index: var(--z-modal); inset: 0; display: grid; place-items: center; padding: var(--space-lg); background: color-mix(in oklab, var(--color-paper) 88%, transparent); }
-.project-review-panel { width: min(1120px, 100%); max-height: min(88svh, 900px); overflow: auto; border: 1px solid var(--color-rule); background: var(--color-paper); }
-.project-review-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); border-bottom: 1px solid var(--color-rule); padding: var(--space-md) 20px; }
-.project-review-tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); border-bottom: 1px solid var(--color-rule); padding: var(--space-sm) var(--space-md); }
-.project-review-tabs button { display: inline-flex; min-height: 36px; align-items: center; gap: var(--space-xs); border: 1px solid transparent; padding-inline: var(--space-sm); color: var(--color-muted); font-size: .9rem; }
-.project-review-tabs button:hover, .project-review-tabs button.is-active { border-color: var(--color-rule); color: var(--color-ink); }
-.project-review-media { aspect-ratio: 16 / 9; background: var(--color-paper-2); }
-.project-review-media iframe, .project-review-media video, .project-review-media img { display: block; width: 100%; height: 100%; border: 0; object-fit: contain; }
-.theme-toggle { display: inline-grid; width: 40px; height: 40px; place-items: center; border: 1px solid var(--color-rule); color: var(--color-ink); transition: color var(--dur-short) ease-out, border-color var(--dur-short) ease-out; }
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding-inline: 16px;
+  border: 1px solid var(--color-accent);
+  border-radius: 6px;
+  color: var(--color-accent);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.nav-cta:hover { background: var(--color-accent); color: var(--color-accent-ink); }
+
+/* ---------- hero ---------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: min(860px, 100svh);
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+}
+
+.hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(90deg, var(--hero-bg) 0%, color-mix(in oklab, var(--hero-bg) 88%, transparent) 34%, color-mix(in oklab, var(--hero-bg) 20%, transparent) 62%, transparent 82%),
+    url("/anime-hero-reference.webp");
+  background-repeat: no-repeat;
+  background-position: center, right center;
+  background-size: cover, auto 100%;
+}
+
+.hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--hero-bg) 0%, transparent 34%);
+}
+
+.hero-copy {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: 128px var(--gutter) 96px;
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: 0.86;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+.hero-name span { display: block; color: var(--color-accent); }
+
+.hero-rule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--hero-muted);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.hero-rule::after {
+  content: "";
+  flex: 1;
+  max-width: 240px;
+  height: 1px;
+  background: var(--nav-rule);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding-inline: 24px;
+  border-radius: 8px;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.btn-primary:hover { background: color-mix(in oklab, var(--color-accent) 88%, var(--color-ink)); }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding-inline: 24px;
+  border: 1px solid var(--nav-rule);
+  border-radius: 8px;
+  color: var(--hero-ink);
+  font-size: 15px;
+  font-weight: 500;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.btn-ghost:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+/* ---------- sections ---------- */
+
+.section {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: var(--section-gap) var(--gutter);
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+/* ---------- tech stack ---------- */
+
+.tech-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 112px;
+  padding: 16px 8px;
+  border: 1px solid var(--color-rule);
+  border-radius: 10px;
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.tech-card:hover { border-color: var(--color-rule-strong); color: var(--color-ink); }
+.tech-card svg { width: 28px; height: 28px; }
+
+/* ---------- projects ---------- */
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-rule);
+  border-radius: 14px;
+  background: var(--color-paper-2);
+  overflow: hidden;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.project-card:hover { border-color: var(--color-rule-strong); }
+
+.project-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  background: var(--color-paper-3);
+  cursor: pointer;
+  overflow: hidden;
+}
+.project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-base) var(--ease);
+}
+.project-media:hover img { transform: scale(1.02); }
+.project-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(6, 7, 10, 0.72) 100%);
+  pointer-events: none;
+}
+.project-media-cta {
+  position: absolute;
+  inset-inline-start: 16px;
+  bottom: 14px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.project-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding-inline: 10px;
+  border: 1px solid var(--color-rule);
+  border-radius: 6px;
+  color: var(--color-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding-inline: 12px;
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+  color: var(--color-ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.project-link:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.project-link-primary { border-color: var(--color-accent); color: var(--color-accent); }
+.project-link-primary:hover { background: var(--color-accent); color: var(--color-accent-ink); }
+
+/* ---------- experience ---------- */
+
+.timeline { position: relative; padding-inline-start: 28px; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  inset-block: 8px;
+  inset-inline-start: 5px;
+  width: 1px;
+  background: var(--color-rule);
+}
+.timeline-item { position: relative; padding-bottom: 40px; }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -28px;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 2px solid var(--color-accent);
+  background: var(--color-paper);
+}
+
+/* ---------- dialog ---------- */
+
+.review-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(6, 7, 10, 0.88);
+}
+.review-panel {
+  width: min(1120px, 100%);
+  max-height: min(88svh, 900px);
+  overflow: auto;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: 16px;
+  background: var(--color-paper-2);
+}
+.review-media { aspect-ratio: 16 / 9; background: var(--color-paper-3); }
+.review-media iframe, .review-media video, .review-media img {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--nav-rule);
+  border-radius: 8px;
+  color: var(--nav-ink);
+  background: transparent;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
 .theme-toggle:hover { border-color: var(--color-accent); color: var(--color-accent); }
 .theme-toggle svg { grid-area: 1 / 1; }
 .theme-icon-dark { display: none; }
 .theme-toggle[aria-pressed="false"] .theme-icon-light { display: none; }
 .theme-toggle[aria-pressed="false"] .theme-icon-dark { display: block; }
-html:not(.dark) {
-  color-scheme: light;
-  --color-paper: var(--color-paper-light);
-  --color-paper-2: var(--color-paper-light-2);
-  --color-paper-3: var(--color-paper-light-3);
-  --color-ink: var(--color-ink-light);
-  --color-ink-2: var(--color-ink-light-2);
-  --color-muted: var(--color-muted-light);
-  --color-rule: var(--color-rule-light);
-  --color-accent: var(--color-accent-light);
-  --color-accent-ink: var(--color-accent-ink-light);
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+  color: var(--color-ink-2);
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
-html:not(.dark) .hero-scene::before { background-image: linear-gradient(90deg, color-mix(in oklab, var(--color-hero-overlay) 96%, transparent) 0%, color-mix(in oklab, var(--color-hero-overlay) 88%, transparent) 36%, color-mix(in oklab, var(--color-hero-overlay) 56%, transparent) 56%, color-mix(in oklab, var(--color-hero-overlay) 0%, transparent) 82%), url('/anime-hero-reference.webp'); }
-html:not(.dark) .hero-copy { color: var(--color-hero-ink); }
-html:not(.dark) .hero-copy .text-muted-foreground,
-html:not(.dark) .hero-copy .text-ink-2 { color: var(--color-hero-muted); }
-html:not(.dark) .hero-copy .border-rule { border-color: color-mix(in oklab, var(--color-hero-ink) 34%, transparent); }
-html:not(.dark) .hero-copy a:not(:first-child) { color: var(--color-hero-ink); }
-html:not(.dark) .hero-copy a:first-child { color: var(--color-accent-ink); }
-html:not(.dark) .hero-copy a:first-child:hover { color: var(--color-paper); }
-html:not(.dark) .hero-scene::after { opacity: .18; }
-@keyframes panel-drift { to { background-position: 180px 0, 0 0, 0 0; } }
+.icon-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+.site-footer {
+  border-top: 1px solid var(--color-rule);
+  background: var(--color-paper-2);
+}
 
 @media (max-width: 640px) {
-  .hero-scene { min-height: 740px; }
-  .hero-scene::before { background-image: linear-gradient(0deg, var(--color-paper) 2%, color-mix(in oklab, var(--color-paper) 54%, transparent) 78%, color-mix(in oklab, var(--color-paper) 18%, transparent)), url('/anime-hero-reference.webp'); background-position: center, 63% center; background-size: cover, auto 100%; }
-  .hero-copy { padding-top: 140px; padding-bottom: var(--space-2xl); }
-  .hero-title { font-size: clamp(3.75rem, 16vw, 6.5rem); }
-  .project-row { padding: var(--space-md); }
-  .projects-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .hero { min-height: 760px; align-items: end; }
+  .hero-art {
+    background-image:
+      linear-gradient(0deg, var(--hero-bg) 4%, color-mix(in oklab, var(--hero-bg) 62%, transparent) 58%, color-mix(in oklab, var(--hero-bg) 24%, transparent) 100%),
+      url("/anime-hero-reference.webp");
+    background-position: center, 62% center;
+    background-size: cover, auto 100%;
+  }
+  .hero-copy { padding-top: 140px; padding-bottom: 64px; }
+  .hero-rule { font-size: 13px; letter-spacing: 0.1em; }
 }
-@media (min-width: 641px) and (max-width: 1100px) { .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
