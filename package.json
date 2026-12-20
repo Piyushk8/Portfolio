@@ -6,19 +6,26 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
+    "@astryxdesign/cli": "^0.7.30",
+    "@astryxdesign/core": "^0.7.30",
+    "@astryxdesign/theme-neutral": "^0.7.30",
+    "@fontsource/orbitron": "^5.3.1",
+    "@fontsource/rajdhani": "^5.3.1",
+    "@lucasmarkes/hairline": "^0.5.1",
     "@radix-ui/react-navigation-menu": "^1.2.10",
     "@radix-ui/react-switch": "^1.2.2",
+    "@stylexjs/stylex": "^0.19.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.506.0",
     "motion": "^12.9.4",
-    "next": "15.3.6",
+    "next": "^16.5.3",
     "next-themes": "^0.4.6",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-icons": "^5.5.0",
     "tailwind-merge": "^3.2.0"
   },
@@ -26,12 +33,12 @@
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^9",
-    "eslint-config-next": "15.3.1",
+    "eslint-config-next": "^16.5.3",
     "tailwindcss": "^4",
     "tw-animate-css": "^1.2.8",
-    "typescript": "^5"
+    "typescript": "^5.9.3"
   }
 }

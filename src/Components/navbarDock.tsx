@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import type { ReactNode } from "react";
 import { Github, Linkedin, Twitter } from "lucide-react";
 
 export function NavbarDock() {
@@ -44,7 +45,17 @@ export function NavbarDock() {
   );
 }
 
-const DockIcon = ({ href, label, children, from, to, hoverFrom, hoverTo }: any) => {
+interface DockIconProps {
+  href: string;
+  label: string;
+  children: ReactNode;
+  from: string;
+  to: string;
+  hoverFrom: string;
+  hoverTo: string;
+}
+
+const DockIcon = ({ href, label, children, from, to, hoverFrom, hoverTo }: DockIconProps) => {
   const [hover, setHover] = React.useState(false);
 
   return (

@@ -9,7 +9,6 @@ interface TypingAnimationProps extends MotionProps {
   className?: string;
   duration?: number;
   delay?: number;
-  as?: React.ElementType;
   startOnView?: boolean;
 }
 
@@ -18,14 +17,9 @@ export function TypingAnimation({
   className,
   duration = 100,
   delay = 0,
-  as: Component = "div",
   startOnView = false,
   ...props
 }: TypingAnimationProps) {
-  const MotionComponent = motion.create(Component, {
-    forwardMotionProps: true,
-  });
-
   const [displayedText, setDisplayedText] = useState<string>("");
   const [started, setStarted] = useState(false);
   const elementRef = useRef<HTMLElement | null>(null);
@@ -76,7 +70,7 @@ export function TypingAnimation({
   }, [children, duration, started]);
 
   return (
-    <MotionComponent
+    <motion.span
       ref={elementRef}
       className={cn(
         "text-4xl font-bold leading-[5rem] tracking-[-0.02em]",
@@ -85,6 +79,6 @@ export function TypingAnimation({
       {...props}
     >
       {displayedText}
-    </MotionComponent>
+    </motion.span>
   );
 }

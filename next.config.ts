@@ -7,12 +7,6 @@ const nextConfig: NextConfig = {
       dynamic: 30,
     },
   },
-  eslint:{
-    ignoreDuringBuilds:true
-  },
-  typescript:{
-    ignoreBuildErrors:true
-  },
   serverExternalPackages: ["@node-rs/argon2"],
 };
 
