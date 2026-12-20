@@ -42,7 +42,7 @@ export default function Skills() {
     <section id="tech" className="section">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2.2fr)] lg:gap-16">
         <div>
-          <p className="section-label">Tech stack</p>
+          <p className="section-label">02 / Tech stack</p>
           <h2 className="mt-4">
             Systems
             <br />

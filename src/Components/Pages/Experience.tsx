@@ -2,7 +2,7 @@ import Image from "next/image";
 
 const roles = [
   {
-    period: "2026 — Present",
+    period: "2026 - Present",
     title: "Founding Engineer",
     org: "Pixelwand",
     detail: "Building the next-gen CRM platform.",
@@ -14,7 +14,7 @@ export default function Experience() {
     <section id="experience" className="section">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16">
         <div>
-          <p className="section-label">Experience</p>
+          <p className="section-label">04 / Experience</p>
           <h2 className="mt-4">
             The journey
             <br />

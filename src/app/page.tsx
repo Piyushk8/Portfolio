@@ -1,5 +1,6 @@
 import Hero from "@/Components/Pages/Hero";
 import NavBar from "@/Components/NavBar";
+import { SoundLayer } from "@/Components/SoundLayer";
 import About from "@/Components/Pages/About";
 import Skills from "@/Components/Pages/Skills";
 import Projects from "@/Components/Pages/Projects";
@@ -10,6 +11,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-paper text-ink">
       <NavBar />
+      <SoundLayer />
 
       <main>
         <Hero />

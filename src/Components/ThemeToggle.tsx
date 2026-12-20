@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { MoonStar, Sun } from "lucide-react";
+import { playSound } from "@/lib/sounds";
 
 export function ThemeToggle() {
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -24,8 +25,9 @@ export function ThemeToggle() {
       ref={buttonRef}
       type="button"
       aria-label="Toggle color theme"
-      aria-pressed="true"
+      aria-pressed="false"
       className="theme-toggle"
+      onClick={() => playSound("toggle")}
     >
       <Sun className="theme-icon-light" size={17} aria-hidden="true" />
       <MoonStar className="theme-icon-dark" size={17} aria-hidden="true" />

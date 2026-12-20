@@ -80,13 +80,14 @@ export default function Projects() {
     <section id="projects" className="section">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2.2fr)] lg:gap-16">
         <div>
-          <p className="section-label">Selected projects</p>
+          <p className="section-label">03 / Selected projects</p>
           <h2 className="mt-4">
             Projects
             <br />
             that ship
           </h2>
-          <p className="mt-4 text-sm tracking-[0.14em] text-muted" lang="ja">
+          <p className="mt-4 text-[15px] text-ink-2">Real products. Real impact.</p>
+          <p className="mt-2 text-sm tracking-[0.14em] text-muted" lang="ja">
             作ったもの
           </p>
         </div>
@@ -95,13 +96,13 @@ export default function Projects() {
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {visibleProjects.map((project, index) => (
               <article key={project.title} className="project-card min-w-0">
+                <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
                 {project.image && (
                   <ProjectPreview title={project.title} image={project.image} liveUrl={project.live} videoUrl={project.demo} />
                 )}
 
                 <div className="flex flex-1 flex-col p-5">
-                  <span className="num text-sm text-accent">{String(index + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-2 text-2xl uppercase text-ink">{project.title}</h3>
+                  <h3 className="text-2xl uppercase text-ink">{project.title}</h3>
                   <p className="mt-2 text-[15px] leading-snug text-ink-2">{project.description}</p>
 
                   <div className="mt-4 flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
